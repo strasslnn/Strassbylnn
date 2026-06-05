@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRASS BY LNN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #f4846a;
+      --pink: #f0a5c0;
+      --gold: #e8c97e;
+      --peach: #f9cdb3;
+      --sand: #ede0d0;
+      --deep-pink: #d4607a;
+      --lavender: #c9a8d4;
+      --cream: #fdf6ef;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cormorant Garamond', serif; background: var(--cream); min-height: 100vh; overflow-x: hidden; }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── PETALS ── */
+    .petal { position: fixed; pointer-events: none; font-size: 2rem; animation: float-petal linear infinite; z-index: 0; opacity: 0.5; }
+    @keyframes float-petal {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(244,132,106,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 20%, rgba(201,168,212,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(232,201,126,0.2) 0%, transparent 55%),
+        linear-gradient(160deg, #fdf6ef 0%, #fde8d8 40%, #fdf0e8 100%);
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(244,132,106,0.04) 60px, rgba(244,132,106,0.04) 61px);
+    }
+    .disco-ball {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: conic-gradient(#f4846a, #c9a8d4, #e8c97e, #f0a5c0, #d4607a, #f4846a, #c9a8d4, #e8c97e, #f0a5c0, #d4607a, #f4846a);
+      box-shadow: 0 0 40px rgba(244,132,106,0.5), 0 0 80px rgba(201,168,212,0.3), inset 0 0 30px rgba(255,255,255,0.4);
+      animation: spin-disco 6s linear infinite; margin-bottom: 2rem; position: relative;
+    }
+    .disco-ball::after {
+      content: ''; position: absolute; inset: 8px; border-radius: 50%;
+      background: repeating-conic-gradient(rgba(255,255,255,0.3) 0deg 10deg, transparent 10deg 20deg);
+    }
+    @keyframes spin-disco { from { transform: rotate(0deg); filter: hue-rotate(0deg); } to { transform: rotate(360deg); filter: hue-rotate(360deg); } }
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(3rem, 12vw, 7rem); font-weight: 900;
+      line-height: 0.9; text-align: center; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--deep-pink) 40%, var(--gold) 70%, var(--lavender) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: title-shimmer 4s ease-in-out infinite alternate;
+    }
+    @keyframes title-shimmer {
+      from { filter: drop-shadow(0 4px 20px rgba(212,96,122,0.3)); }
+      to   { filter: drop-shadow(0 4px 40px rgba(232,201,126,0.6)); }
+    }
+    .hero-sub { font-family: 'Dancing Script', cursive; font-size: clamp(1.2rem, 4vw, 1.8rem); color: var(--deep-pink); margin-top: 0.5rem; letter-spacing: 0.1em; opacity: 0.85; }
+    .hero-tagline { margin-top: 1.2rem; font-size: 1rem; color: #b07a8a; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 300; }
+    .scroll-cta {
+      margin-top: 2.5rem; display: inline-block; padding: 0.9rem 2.5rem;
+      background: linear-gradient(135deg, var(--coral), var(--deep-pink));
+      color: white; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+      font-weight: 400; letter-spacing: 0.15em; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 8px 30px rgba(212,96,122,0.35); transition: transform 0.3s, box-shadow 0.3s; border: none; cursor: pointer;
+    }
+    .scroll-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(212,96,122,0.5); }
+    .hero-flower { position: absolute; pointer-events: none; opacity: 0.55; }
+    .hero-flower.fl1 { top: -20px; left: -30px; font-size: 9rem; transform: rotate(-15deg); }
+    .hero-flower.fl2 { top: 5%; right: -20px; font-size: 7rem; transform: rotate(20deg); }
+    .hero-flower.fl3 { bottom: 5%; left: 0; font-size: 8rem; transform: rotate(10deg); }
+    .hero-flower.fl4 { bottom: 0; right: -10px; font-size: 10rem; transform: rotate(-10deg); }
+
+    /* ── SECTION ── */
+    .section { max-width: 860px; margin: 0 auto; padding: 5rem 1.5rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; font-style: italic; color: var(--deep-pink); text-align: center; margin-bottom: 0.5rem; }
+    .section-line { width: 80px; height: 3px; background: linear-gradient(90deg, var(--coral), var(--gold)); border-radius: 10px; margin: 0 auto 2.5rem; }
+
+    /* ── MODELS ── */
+    .models-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+    .model-card {
+      border: 2px solid transparent; border-radius: 20px; padding: 1.5rem 1rem;
+      cursor: pointer; transition: all 0.3s; background: white; text-align: center;
+      position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(212,96,122,0.08);
+    }
+    .model-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(244,132,106,0.06), rgba(201,168,212,0.06)); opacity: 0; transition: opacity 0.3s; }
+    .model-card:hover::before, .model-card.selected::before { opacity: 1; }
+    .model-card.selected { border-color: var(--deep-pink); box-shadow: 0 8px 30px rgba(212,96,122,0.25); transform: translateY(-4px); }
+    .model-emoji { font-size: 2.8rem; margin-bottom: 0.7rem; display: block; }
+    .model-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #5a2a35; margin-bottom: 0.3rem; }
+    .model-desc { font-size: 0.85rem; color: #b07a8a; line-height: 1.4; }
+    .model-check { position: absolute; top: 10px; right: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--deep-pink); color: white; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+    .model-card.selected .model-check { opacity: 1; }
+
+    /* ── PRICE ── */
+    .price-section { margin-bottom: 2.5rem; }
+    .price-label { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--deep-pink); margin-bottom: 1rem; display: block; text-align: center; font-style: italic; }
+    .price-buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
+    .price-btn { padding: 0.6rem 1.4rem; border: 2px solid var(--peach); border-radius: 50px; background: white; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: #8a4a5a; transition: all 0.25s; }
+    .price-btn:hover { border-color: var(--coral); background: rgba(244,132,106,0.07); }
+    .price-btn.selected { background: linear-gradient(135deg, var(--coral), var(--deep-pink)); border-color: transparent; color: white; box-shadow: 0 6px 20px rgba(212,96,122,0.3); }
+    .custom-price-wrap { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+    .custom-price-wrap input { width: 120px; padding: 0.55rem 1rem; border: 2px solid var(--peach); border-radius: 50px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: #5a2a35; outline: none; transition: border-color 0.25s; }
+    .custom-price-wrap input:focus { border-color: var(--coral); }
+
+    /* ── CANVAS DRAWING ── */
+    .canvas-section { margin-bottom: 2.5rem; }
+    .canvas-label { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--deep-pink); margin-bottom: 0.4rem; display: block; text-align: center; font-style: italic; }
+    .canvas-sublabel { text-align: center; font-size: 0.9rem; color: #b07a8a; margin-bottom: 1.2rem; }
+    .canvas-wrap {
+      background: white; border-radius: 20px; padding: 1.2rem;
+      box-shadow: 0 4px 20px rgba(212,96,122,0.1); position: relative;
+    }
+    .canvas-tools { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap; justify-content: center; }
+    .tool-btn {
+      padding: 0.4rem 1rem; border-radius: 50px; border: 2px solid var(--peach);
+      background: white; cursor: pointer; font-size: 0.85rem; font-family: 'Cormorant Garamond', serif;
+      color: #8a4a5a; transition: all 0.2s;
+    }
+    .tool-btn:hover, .tool-btn.active { background: linear-gradient(135deg, var(--coral), var(--deep-pink)); border-color: transparent; color: white; }
+    .color-dot {
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      border: 3px solid transparent; transition: transform 0.2s;
+    }
+    .color-dot:hover, .color-dot.active { transform: scale(1.25); border-color: #5a2a35; }
+    .size-slider { width: 80px; accent-color: var(--coral); }
+    #toothCanvas {
+      width: 100%; border-radius: 12px; cursor: crosshair;
+      touch-action: none; display: block;
+    }
+    .clear-btn {
+      margin-top: 0.8rem; display: block; width: 100%;
+      padding: 0.5rem; background: none; border: 1.5px solid var(--peach);
+      border-radius: 50px; color: var(--deep-pink); font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem; cursor: pointer; transition: all 0.2s;
+    }
+    .clear-btn:hover { background: rgba(212,96,122,0.06); border-color: var(--coral); }
+
+    /* ── FORM ── */
+    .summary-box { background: linear-gradient(135deg, rgba(244,132,106,0.08), rgba(201,168,212,0.1)); border: 1.5px solid var(--peach); border-radius: 18px; padding: 1.2rem 1.5rem; margin-bottom: 1.5rem; display: none; }
+    .summary-box.visible { display: block; }
+    .summary-title { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--deep-pink); margin-bottom: 0.6rem; }
+    .summary-item { font-size: 0.95rem; color: #7a4a56; margin-bottom: 0.2rem; }
+    .summary-item span { font-weight: 700; color: var(--deep-pink); }
+    .form-card { background: white; border-radius: 28px; padding: 2.5rem 2rem; box-shadow: 0 10px 50px rgba(212,96,122,0.1); position: relative; overflow: hidden; }
+    .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--coral), var(--gold), var(--lavender), var(--deep-pink)); }
+    .form-group { margin-bottom: 1.4rem; }
+    .form-label { display: block; font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--deep-pink); margin-bottom: 0.4rem; font-style: italic; }
+    .form-input { width: 100%; padding: 0.75rem 1.2rem; border: 2px solid var(--sand); border-radius: 14px; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: #5a2a35; background: #fffaf7; outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
+    .form-input:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(244,132,106,0.12); }
+    .form-input::placeholder { color: #cbb5bc; }
+    textarea.form-input { resize: vertical; min-height: 80px; }
+    .insta-wrap { position: relative; }
+    .insta-wrap .at-sign { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--coral); font-size: 1.1rem; font-weight: 700; }
+    .insta-wrap input { padding-left: 2.2rem; }
+    .submit-btn { width: 100%; padding: 1rem 2rem; background: linear-gradient(135deg, var(--coral) 0%, var(--deep-pink) 60%, var(--lavender) 120%); color: white; border: none; border-radius: 50px; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; letter-spacing: 0.08em; cursor: pointer; box-shadow: 0 8px 30px rgba(212,96,122,0.4); transition: all 0.3s; margin-top: 0.5rem; }
+    .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(212,96,122,0.55); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .error-msg { color: var(--deep-pink); font-size: 0.88rem; margin-top: 0.8rem; text-align: center; display: none; }
+    .error-msg.show { display: block; }
+
+    /* ── SUCCESS ── */
+    .success-overlay { display: none; position: fixed; inset: 0; background: rgba(253,246,239,0.97); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 2rem; }
+    .success-overlay.show { display: flex; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .success-disco { font-size: 5rem; animation: bounce 1s ease-in-out infinite alternate; }
+    @keyframes bounce { from { transform: scale(1) rotate(-5deg); } to { transform: scale(1.15) rotate(5deg); } }
+    .success-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--coral), var(--deep-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 1rem 0 0.5rem; }
+    .success-msg { color: #b07a8a; font-size: 1.1rem; max-width: 400px; line-height: 1.6; margin-bottom: 1.5rem; }
+    .success-close { padding: 0.7rem 2rem; background: linear-gradient(135deg, var(--coral), var(--deep-pink)); color: white; border: none; border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; cursor: pointer; box-shadow: 0 6px 20px rgba(212,96,122,0.35); }
+
+    /* ── ADMIN LOGIN ── */
+    #adminLoginPage {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #fdf6ef 0%, #fde8d8 100%);
+    }
+    .login-card { background: white; border-radius: 28px; padding: 3rem 2.5rem; max-width: 400px; width: 100%; box-shadow: 0 20px 60px rgba(212,96,122,0.15); text-align: center; position: relative; overflow: hidden; }
+    .login-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--coral), var(--gold), var(--lavender), var(--deep-pink)); }
+    .login-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--deep-pink); margin-bottom: 0.3rem; }
+    .login-sub { font-family: 'Dancing Script', cursive; color: var(--coral); font-size: 1.1rem; margin-bottom: 2rem; }
+    .login-input { width: 100%; padding: 0.8rem 1.2rem; border: 2px solid var(--sand); border-radius: 14px; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: #5a2a35; background: #fffaf7; outline: none; text-align: center; margin-bottom: 1rem; transition: border-color 0.25s; }
+    .login-input:focus { border-color: var(--coral); }
+    .login-btn { width: 100%; padding: 0.85rem; background: linear-gradient(135deg, var(--coral), var(--deep-pink)); color: white; border: none; border-radius: 50px; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; cursor: pointer; box-shadow: 0 8px 25px rgba(212,96,122,0.35); transition: all 0.3s; }
+    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(212,96,122,0.5); }
+    .login-error { color: var(--deep-pink); font-size: 0.9rem; margin-top: 0.5rem; display: none; }
+    .login-error.show { display: block; }
+
+    /* ── ADMIN DASHBOARD ── */
+    #adminPage { min-height: 100vh; background: linear-gradient(160deg, #fdf6ef 0%, #fde8d8 100%); }
+    .admin-header { background: white; padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 20px rgba(212,96,122,0.1); flex-wrap: wrap; gap: 1rem; }
+    .admin-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; background: linear-gradient(135deg, var(--coral), var(--deep-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .admin-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-outline { padding: 0.5rem 1.2rem; border: 2px solid var(--peach); border-radius: 50px; background: white; color: var(--deep-pink); font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; }
+    .btn-outline:hover { border-color: var(--coral); background: rgba(244,132,106,0.07); }
+    .btn-danger { padding: 0.5rem 1.2rem; border: 2px solid #ffcccc; border-radius: 50px; background: white; color: #d44; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; }
+    .btn-danger:hover { background: #fff0f0; }
+    .admin-body { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .admin-stats { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .stat-card { background: white; border-radius: 18px; padding: 1.2rem 1.8rem; flex: 1; min-width: 140px; box-shadow: 0 4px 20px rgba(212,96,122,0.08); text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--coral), var(--deep-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-label { font-size: 0.85rem; color: #b07a8a; margin-top: 0.2rem; }
+    .orders-grid { display: grid; gap: 1.2rem; }
+    .order-card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(212,96,122,0.08); position: relative; overflow: hidden; }
+    .order-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--coral), var(--deep-pink)); }
+    .order-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+    .order-insta { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--deep-pink); }
+    .order-date { font-size: 0.8rem; color: #c0909a; }
+    .order-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .badge { padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.82rem; font-weight: 600; }
+    .badge-model { background: rgba(244,132,106,0.12); color: var(--coral); }
+    .badge-price { background: rgba(232,201,126,0.2); color: #a07a20; }
+    .order-notes { font-size: 0.9rem; color: #7a4a56; margin-bottom: 0.8rem; font-style: italic; }
+    .order-drawing { margin-top: 0.8rem; }
+    .order-drawing img { max-width: 100%; border-radius: 12px; border: 1.5px solid var(--peach); max-height: 200px; object-fit: contain; }
+    .order-drawing-label { font-size: 0.82rem; color: #b07a8a; margin-bottom: 0.4rem; }
+    .no-orders { text-align: center; padding: 4rem 2rem; color: #b07a8a; }
+    .no-orders .no-emoji { font-size: 4rem; margin-bottom: 1rem; }
+    .no-orders p { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; }
+    .order-status { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+    .status-btn { padding: 0.3rem 0.9rem; border-radius: 50px; border: 1.5px solid var(--peach); background: white; font-size: 0.8rem; cursor: pointer; font-family: 'Cormorant Garamond', serif; color: #8a4a5a; transition: all 0.2s; }
+    .status-btn.done { background: rgba(100,200,100,0.12); border-color: #8dc98d; color: #3a7a3a; }
+    .status-btn.pending { background: rgba(244,132,106,0.12); border-color: var(--coral); color: var(--coral); }
+    .delete-order { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #ddd; font-size: 1.1rem; cursor: pointer; transition: color 0.2s; }
+    .delete-order:hover { color: #d44; }
+
+    footer { text-align: center; padding: 2.5rem 1rem; color: #c0909a; font-size: 0.9rem; border-top: 1px solid var(--sand); }
+    footer strong { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--coral); }
+
+    @media (max-width: 600px) {
+      .models-grid { grid-template-columns: 1fr 1fr; }
+      .form-card { padding: 1.8rem 1.2rem; }
+      .admin-header { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PETALS -->
+<div class="petal" style="left:5%;animation-duration:12s;animation-delay:0s;">🌸</div>
+<div class="petal" style="left:20%;animation-duration:15s;animation-delay:2s;">🌺</div>
+<div class="petal" style="left:40%;animation-duration:11s;animation-delay:4s;">🌸</div>
+<div class="petal" style="left:60%;animation-duration:13s;animation-delay:1s;">🌼</div>
+<div class="petal" style="left:80%;animation-duration:14s;animation-delay:6s;">🌺</div>
+<div class="petal" style="left:92%;animation-duration:10s;animation-delay:3s;">🌸</div>
+
+<!-- ══════════ PAGE CLIENT ══════════ -->
+<div id="clientPage" class="page active">
+
+  <section class="hero">
+    <div class="hero-flower fl1">🌺</div>
+    <div class="hero-flower fl2">🌸</div>
+    <div class="hero-flower fl3">🌼</div>
+    <div class="hero-flower fl4">🌺</div>
+    <div class="disco-ball"></div>
+    <h1 class="hero-title">STRASS<br>BY LNN</h1>
+    <p class="hero-sub">✦ Commande sur mesure ✦</p>
+    <p class="hero-tagline">Glamour · Tropical · Unique</p>
+    <a href="#commande" class="scroll-cta">Commander maintenant ✨</a>
+  </section>
+
+  <section id="commande" class="section">
+    <h2 class="section-title">Choisis ton modèle</h2>
+    <div class="section-line"></div>
+
+    <div class="models-grid" id="modelsGrid">
+      <div class="model-card" data-model="Strass Classique">
+        <span class="model-emoji">🌊</span>
+        <div class="model-name">Strass Classique</div>
+        <div class="model-desc">Quelques strass bien placés, effet subtil et chic</div>
+        <div class="model-check">✓</div>
+      </div>
+      <div class="model-card" data-model="Strass Médium">
+        <span class="model-emoji">☀️</span>
+        <div class="model-name">Strass Médium</div>
+        <div class="model-desc">Mi-couvert de strass, le juste milieu glamour</div>
+        <div class="model-check">✓</div>
+      </div>
+      <div class="model-card" data-model="Full Strass">
+        <span class="model-emoji">🍹</span>
+        <div class="model-name">Full Strass</div>
+        <div class="model-desc">100% recouvert, full glam, ultra brillant</div>
+        <div class="model-check">✓</div>
+      </div>
+    </div>
+
+    <!-- PRIX -->
+    <div class="price-section">
+      <span class="price-label">💰 Ton budget</span>
+      <div class="price-buttons" id="priceButtons">
+        <button class="price-btn" data-price="15€">15€</button>
+        <button class="price-btn" data-price="20€">20€</button>
+        <button class="price-btn" data-price="25€">25€</button>
+        <button class="price-btn" data-price="30€">30€</button>
+        <button class="price-btn" data-price="40€">40€</button>
+        <button class="price-btn" data-price="50€">50€</button>
+      </div>
+      <div class="custom-price-wrap">
+        <span style="color:#b07a8a;font-size:0.95rem;">Ou saisir un montant :</span>
+        <input type="number" id="customPrice" placeholder="€" min="1" />
+      </div>
+    </div>
+
+    <!-- DESSIN SUR LES DENTS -->
+    <div class="canvas-section">
+      <span class="canvas-label">🦷 Option 1 — Dessine où tu veux les strass</span>
+      <p class="canvas-sublabel">Utilise le crayon pour marquer les dents concernées ✨</p>
+      <div class="canvas-wrap">
+        <div class="canvas-tools">
+          <button class="tool-btn active" id="penBtn" onclick="setTool('pen')">✏️ Crayon</button>
+          <button class="tool-btn" id="eraserBtn" onclick="setTool('eraser')">🧹 Gomme</button>
+          <div class="color-dot active" style="background:#d4607a;" data-color="#d4607a" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#f4846a;" data-color="#f4846a" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#e8c97e;" data-color="#e8c97e" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#c9a8d4;" data-color="#c9a8d4" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#222;" data-color="#222" onclick="setColor(this)"></div>
+          <input type="range" class="size-slider" id="sizeSlider" min="2" max="18" value="5" />
+        </div>
+        <canvas id="toothCanvas" width="800" height="380"></canvas>
+        <button class="clear-btn" onclick="clearCanvas()">🗑️ Tout effacer</button>
+      </div>
+    </div>
+
+    <!-- OU SÉPARATEUR -->
+    <div class="or-separator">
+      <div class="or-line"></div>
+      <div class="or-text">OU</div>
+      <div class="or-line"></div>
+    </div>
+
+    <!-- UPLOAD PHOTO -->
+    <div class="upload-section" style="margin-bottom:2.5rem;">
+      <span class="canvas-label">📸 Option 2 — Importe une photo d'inspiration</span>
+      <p class="canvas-sublabel">Une photo d'inspo, un modèle vu ailleurs… partage-le ici ✨</p>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)" />
+        <div class="upload-icon">📁</div>
+        <div class="upload-text">Clique pour importer une photo</div>
+        <div class="upload-sub">JPG, PNG, HEIC acceptés</div>
+      </div>
+      <div class="photo-preview" id="photoPreview" style="display:none;">
+        <img id="previewImg" src="" alt="Preview" />
+        <button class="remove-photo" onclick="removePhoto()">✕ Supprimer la photo</button>
+      </div>
+    </div>
+    <div class="summary-box" id="summaryBox">
+      <div class="summary-title">✦ Récapitulatif de ta commande</div>
+      <div class="summary-item">Modèle : <span id="sumModel">—</span></div>
+      <div class="summary-item">Budget : <span id="sumPrice">—</span></div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card">
+      <div class="form-group">
+        <label class="form-label">Ton Instagram *</label>
+        <div class="insta-wrap">
+          <span class="at-sign">@</span>
+          <input class="form-input" type="text" id="instaHandle" placeholder="ton_pseudo" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Précisions (optionnel)</label>
+        <textarea class="form-input" id="notes" placeholder="Couleurs, détails, infos supplémentaires…"></textarea>
+      </div>
+      <p class="error-msg" id="errorMsg">⚠️ Merci de choisir un modèle, un budget et d'entrer ton Instagram.</p>
+      <button class="submit-btn" id="submitBtn" onclick="submitOrder()">✨ Envoyer ma commande ✨</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Fait avec 💗 par <strong>STRASS BY LNN</strong></p>
+    <p style="margin-top:0.4rem;font-size:0.8rem;">© 2025 — Toutes les créations sont faites à la main avec amour 🌺</p>
+  </footer>
+</div>
+
+<!-- ══════════ PAGE ADMIN LOGIN ══════════ -->
+<div id="adminLoginPage" class="page">
+  <div class="login-card">
+    <div style="font-size:3rem;margin-bottom:0.5rem;">🪩</div>
+    <div class="login-title">STRASS BY LNN</div>
+    <div class="login-sub">Espace créatrice ✦</div>
+    <input class="login-input" type="password" id="adminPassword" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')checkLogin()" />
+    <button class="login-btn" onclick="checkLogin()">Accéder 💎</button>
+    <p class="login-error" id="loginError">❌ Mot de passe incorrect</p>
+    <p style="margin-top:1.5rem;font-size:0.8rem;color:#cbb5bc;cursor:pointer;" onclick="showPage('clientPage')">← Retour au site</p>
+  </div>
+</div>
+
+<!-- ══════════ PAGE ADMIN DASHBOARD ══════════ -->
+<div id="adminPage" class="page">
+  <div class="admin-header">
+    <div class="admin-title">🌺 Mes commandes</div>
+    <div class="admin-actions">
+      <button class="btn-outline" onclick="showPage('clientPage')">← Site client</button>
+      <button class="btn-danger" onclick="clearAllOrders()">🗑️ Tout effacer</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-stats" id="adminStats"></div>
+    <div class="orders-grid" id="ordersGrid"></div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-disco">🪩</div>
+  <h2 class="success-title">Commande envoyée !</h2>
+  <p class="success-msg">Merci pour ta commande ✨<br>LNN va te contacter sur Instagram très bientôt 🌺</p>
+  <button class="success-close" onclick="closeSuccess()">Fermer 💗</button>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Secret admin trigger: tap title 5 times
+let tapCount = 0, tapTimer;
+document.addEventListener('DOMContentLoaded', () => {
+  const title = document.querySelector('.hero-title');
+  if (title) {
+    title.addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => tapCount = 0, 2000);
+      if (tapCount >= 5) { tapCount = 0; showPage('adminLoginPage'); }
+    });
+  }
+  initCanvas();
+  loadOrders();
+});
+
+// ── ADMIN LOGIN ──
+function checkLogin() {
+  const pwd = document.getElementById('adminPassword').value;
+  if (pwd === 'Lorene486_') {
+    document.getElementById('loginError').classList.remove('show');
+    document.getElementById('adminPassword').value = '';
+    renderAdmin();
+    showPage('adminPage');
+  } else {
+    document.getElementById('loginError').classList.add('show');
+  }
+}
+
+// ── LOCAL STORAGE ──
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem('strassOrders') || '[]'); }
+  catch { return []; }
+}
+function saveOrders(orders) {
+  localStorage.setItem('strassOrders', JSON.stringify(orders));
+}
+
+// ── MODEL SELECTION ──
+let selectedModel = '';
+let selectedPrice = '';
+
+document.querySelectorAll('.model-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedModel = card.dataset.model;
+    updateSummary();
+  });
+});
+
+document.querySelectorAll('.price-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.price-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedPrice = btn.dataset.price;
+    document.getElementById('customPrice').value = '';
+    updateSummary();
+  });
+});
+
+document.getElementById('customPrice').addEventListener('input', function() {
+  if (this.value) {
+    document.querySelectorAll('.price-btn').forEach(b => b.classList.remove('selected'));
+    selectedPrice = this.value + '€';
+    updateSummary();
+  } else {
+    selectedPrice = '';
+    updateSummary();
+  }
+});
+
+function updateSummary() {
+  const box = document.getElementById('summaryBox');
+  if (selectedModel || selectedPrice) {
+    box.classList.add('visible');
+    document.getElementById('sumModel').textContent = selectedModel || '—';
+    document.getElementById('sumPrice').textContent = selectedPrice || '—';
+  } else {
+    box.classList.remove('visible');
+  }
+}
+
+// ── CANVAS DRAWING ──
+let canvas, ctx, drawing = false, tool = 'pen', color = '#d4607a', brushSize = 5;
+const TOOTH_SVG = `
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'>
+  <rect width='800' height='380' fill='#fffaf7'/>
+  <!-- Upper teeth -->
+  <!-- Central incisors -->
+  <path d='M320,30 Q310,20 305,40 L300,130 Q300,145 315,148 L340,148 Q355,145 355,130 L350,40 Q345,20 335,30 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M355,30 Q365,20 370,40 L375,130 Q375,145 360,148 L335,148 Q320,145 320,130 L325,40 Q330,20 340,30 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Lateral incisors -->
+  <path d='M290,35 Q278,25 273,45 L268,125 Q268,140 282,143 L305,143 Q318,140 318,125 L313,45 Q308,26 298,35 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M385,35 Q397,25 402,45 L407,125 Q407,140 393,143 L370,143 Q357,140 357,125 L362,45 Q367,26 377,35 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Canines -->
+  <path d='M256,40 Q243,28 237,50 L231,120 Q231,137 246,140 L270,140 Q284,137 284,120 L278,50 Q272,30 262,40 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M419,40 Q432,28 438,50 L444,120 Q444,137 429,140 L405,140 Q391,137 391,120 L397,50 Q403,30 413,40 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Premolars -->
+  <path d='M218,50 Q204,38 197,58 L191,115 Q191,132 206,135 L232,135 Q246,132 246,115 L240,58 Q234,40 224,50 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M457,50 Q471,38 478,58 L484,115 Q484,132 469,135 L443,135 Q429,132 429,115 L435,58 Q441,40 451,50 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M178,60 Q163,47 155,68 L148,112 Q148,130 163,133 L190,133 Q205,130 205,112 L198,68 Q192,50 182,60 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M497,60 Q512,47 520,68 L527,112 Q527,130 512,133 L485,133 Q470,130 470,112 L477,68 Q483,50 493,60 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Molars -->
+  <path d='M132,72 Q116,58 107,80 L99,110 Q99,128 115,131 L150,131 Q166,128 166,110 L158,80 Q150,60 138,72 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M543,72 Q559,58 568,80 L576,110 Q576,128 560,131 L525,131 Q509,128 509,110 L517,80 Q525,60 537,72 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Lower teeth -->
+  <!-- Central incisors lower -->
+  <path d='M318,232 Q308,245 308,258 L312,338 Q312,352 326,354 L348,354 Q362,352 362,338 L366,258 Q366,245 356,232 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M356,232 Q366,245 366,258 L362,338 Q362,352 348,354 L326,354 Q312,352 312,338 L308,258 Q308,245 318,232 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Lateral incisors lower -->
+  <path d='M300,235 Q289,248 288,262 L291,335 Q291,350 306,352 L322,352 Q336,350 336,335 L333,262 Q332,248 321,235 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M374,235 Q385,248 386,262 L383,335 Q383,350 368,352 L352,352 Q338,350 338,335 L341,262 Q342,248 353,235 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Canines lower -->
+  <path d='M276,237 Q264,252 262,266 L265,332 Q265,347 280,350 L302,350 Q316,347 316,332 L313,266 Q311,252 300,237 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M398,237 Q410,252 412,266 L409,332 Q409,347 394,350 L372,350 Q358,347 358,332 L361,266 Q363,252 374,237 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Premolars lower -->
+  <path d='M246,240 Q233,255 230,270 L232,328 Q232,344 248,347 L274,347 Q289,344 289,328 L287,270 Q284,255 272,240 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M428,240 Q441,255 444,270 L442,328 Q442,344 426,347 L400,347 Q385,344 385,328 L387,270 Q390,255 402,240 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M213,243 Q199,258 195,274 L196,326 Q196,342 212,345 L240,345 Q256,342 256,326 L255,274 Q251,258 238,243 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M462,243 Q476,258 480,274 L479,326 Q479,342 463,345 L435,345 Q419,342 419,326 L420,274 Q424,258 437,243 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Molars lower -->
+  <path d='M172,246 Q157,262 152,278 L152,320 Q152,337 168,340 L210,340 Q226,337 226,320 L226,278 Q221,262 207,246 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <path d='M503,246 Q518,262 523,278 L523,320 Q523,337 507,340 L465,340 Q449,337 449,320 L449,278 Q454,262 468,246 Z' fill='white' stroke='#5a2a35' stroke-width='2.5'/>
+  <!-- Gap line -->
+  <line x1='80' y1='190' x2='720' y2='190' stroke='#e8c0c8' stroke-width='1.5' stroke-dasharray='6,4'/>
+  <text x='400' y='200' text-anchor='middle' font-size='11' fill='#d4a0b0' font-family='Georgia,serif'>— Haut / Bas —</text>
+</svg>`;
+
+function initCanvas() {
+  canvas = document.getElementById('toothCanvas');
+  if (!canvas) return;
+  ctx = canvas.getContext('2d');
+
+  const img = new Image();
+  const blob = new Blob([TOOTH_SVG], {type: 'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+
+  // Mouse events
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', () => drawing = false);
+  canvas.addEventListener('mouseleave', () => drawing = false);
+  // Touch events
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); startDraw(e.touches[0]); }, {passive:false});
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); draw(e.touches[0]); }, {passive:false});
+  canvas.addEventListener('touchend', () => drawing = false);
+}
+
+function getPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top) * scaleY
+  };
+}
+
+function startDraw(e) {
+  drawing = true;
+  const pos = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+}
+
+function draw(e) {
+  if (!drawing) return;
+  const pos = getPos(e);
+  ctx.lineWidth = tool === 'eraser' ? brushSize * 4 : brushSize;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = tool === 'eraser' ? '#fffaf7' : color;
+  ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
+  ctx.lineTo(pos.x, pos.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+}
+
+function setTool(t) {
+  tool = t;
+  ctx.globalCompositeOperation = 'source-over';
+  document.getElementById('penBtn').classList.toggle('active', t === 'pen');
+  document.getElementById('eraserBtn').classList.toggle('active', t === 'eraser');
+}
+
+function setColor(el) {
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  color = el.dataset.color;
+  setTool('pen');
+}
+
+document.getElementById('sizeSlider').addEventListener('input', function() {
+  brushSize = this.value;
+});
+
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.globalCompositeOperation = 'source-over';
+  initCanvas();
+}
+
+// ── SUBMIT ORDER ──
+function submitOrder() {
+  const insta = document.getElementById('instaHandle').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+  const err = document.getElementById('errorMsg');
+  const btn = document.getElementById('submitBtn');
+
+  if (!selectedModel || !selectedPrice || !insta) {
+    err.classList.add('show');
+    return;
+  }
+  err.classList.remove('show');
+
+  btn.textContent = '⏳ Envoi…';
+  btn.disabled = true;
+
+  // Get drawing as image
+  const drawing = canvas.toDataURL('image/png');
+
+  const order = {
+    id: Date.now(),
+    date: new Date().toLocaleString('fr-FR'),
+    insta: '@' + insta,
+    model: selectedModel,
+    price: selectedPrice,
+    notes: notes || '',
+    drawing: drawing,
+    status: 'pending'
+  };
+
+  const orders = getOrders();
+  orders.unshift(order);
+  saveOrders(orders);
+
+  // Reset
+  document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.price-btn').forEach(b => b.classList.remove('selected'));
+  selectedModel = '';
+  selectedPrice = '';
+  document.getElementById('instaHandle').value = '';
+  document.getElementById('notes').value = '';
+  document.getElementById('customPrice').value = '';
+  document.getElementById('summaryBox').classList.remove('visible');
+  clearCanvas();
+
+  btn.textContent = '✨ Envoyer ma commande ✨';
+  btn.disabled = false;
+
+  document.getElementById('successOverlay').classList.add('show');
+}
+
+function closeSuccess() {
+  document.getElementById('successOverlay').classList.remove('show');
+}
+
+// ── ADMIN RENDER ──
+function renderAdmin() {
+  const orders = getOrders();
+  const stats = document.getElementById('adminStats');
+  const grid = document.getElementById('ordersGrid');
+
+  const pending = orders.filter(o => o.status === 'pending').length;
+  const done = orders.filter(o => o.status === 'done').length;
+
+  stats.innerHTML = `
+    <div class="stat-card"><div class="stat-num">${orders.length}</div><div class="stat-label">Total commandes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--coral);">${pending}</div><div class="stat-label">En attente</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#5a9a5a;">${done}</div><div class="stat-label">Terminées</div></div>
+  `;
+
+  if (orders.length === 0) {
+    grid.innerHTML = `<div class="no-orders"><div class="no-emoji">🌺</div><p>Aucune commande pour l'instant…</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = orders.map(o => `
+    <div class="order-card" id="order-${o.id}">
+      <button class="delete-order" onclick="deleteOrder(${o.id})" title="Supprimer">✕</button>
+      <div class="order-header">
+        <div class="order-insta">${o.insta}</div>
+        <div class="order-date">📅 ${o.date}</div>
+      </div>
+      <div class="order-badges">
+        <span class="badge badge-model">💎 ${o.model}</span>
+        <span class="badge badge-price">💰 ${o.price}</span>
+      </div>
+      ${o.notes ? `<div class="order-notes">📝 ${o.notes}</div>` : ''}
+      ${o.drawing ? `<div class="order-drawing"><div class="order-drawing-label">🦷 Dessin de la cliente :</div><img src="${o.drawing}" alt="Dessin" /></div>` : ''}
+      <div class="order-status">
+        <button class="status-btn ${o.status === 'pending' ? 'pending' : ''}" onclick="setStatus(${o.id}, 'pending')">⏳ En attente</button>
+        <button class="status-btn ${o.status === 'done' ? 'done' : ''}" onclick="setStatus(${o.id}, 'done')">✅ Terminée</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setStatus(id, status) {
+  const orders = getOrders();
+  const o = orders.find(x => x.id === id);
+  if (o) { o.status = status; saveOrders(orders); renderAdmin(); }
+}
+
+function deleteOrder(id) {
+  if (!confirm('Supprimer cette commande ?')) return;
+  const orders = getOrders().filter(o => o.id !== id);
+  saveOrders(orders);
+  renderAdmin();
+}
+
+function clearAllOrders() {
+  if (!confirm('Supprimer TOUTES les commandes ? Cette action est irréversible.')) return;
+  saveOrders([]);
+  renderAdmin();
+}
+
+function loadOrders() { /* preload */ }
+</script>
+</body>
+</html>
